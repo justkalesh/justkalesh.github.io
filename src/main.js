@@ -1,6 +1,6 @@
 /**
  * main.js — Entry point for every page
- * Handles: Nav pill, mobile menu, cursor companion, scroll-to-top button
+ * Handles: Nav pill, mobile menu, custom cursor, scroll-to-top button
  */
 
 import './style.css';
@@ -52,8 +52,9 @@ if (mobileMenu) {
   });
 }
 
-// ── Cursor Companion (mouse users only) ──────────
-// A small hand that follows beside the normal mouse cursor
+// ── Custom Cursor (mouse users only) ──────────
+// A hand that replaces the normal cursor. The normal one is only hidden (via the
+// has-custom-cursor class) while the hand is showing, so there is always a pointer.
 const cursor = document.getElementById('custom-cursor');
 
 const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -75,9 +76,12 @@ if (cursor && (!hasMouse || prefersReducedMotion())) {
   document.addEventListener('mousemove', (e) => {
     if (window.innerWidth < 768) {
       cursor.style.display = 'none';
+      document.documentElement.classList.remove('has-custom-cursor');
       return;
     }
     cursor.style.display = 'block';
+    cursor.style.opacity = '1';
+    document.documentElement.classList.add('has-custom-cursor');
     
     mouseX = e.clientX;
     mouseY = e.clientY;
@@ -85,8 +89,12 @@ if (cursor && (!hasMouse || prefersReducedMotion())) {
       hasMovedOnce = true;
       prevMouseX = mouseX;
       prevMouseY = mouseY;
-      cursor.style.opacity = '1';
     }
+  });
+
+  // Don't leave the hand stuck on screen when the mouse leaves the window
+  document.documentElement.addEventListener('mouseleave', () => {
+    cursor.style.opacity = '0';
   });
 
   function animate() {
@@ -103,8 +111,8 @@ if (cursor && (!hasMouse || prefersReducedMotion())) {
     diff = ((diff + 180) % 360 + 360) % 360 - 180;
     currentAngle += diff * 0.15; // smooth rotation
 
-    // Sit below-right of the real cursor, spinning around its own centre
-    cursor.style.transform = `translate(${mouseX + 16}px, ${mouseY + 18}px) rotate(${currentAngle}deg)`;
+    // Keep the fingertip (the transform-origin in footer.html) exactly on the pointer
+    cursor.style.transform = `translate(${mouseX - 17.33}px, ${mouseY - 2.66}px) rotate(${currentAngle}deg)`;
 
     prevMouseX = mouseX;
     prevMouseY = mouseY;

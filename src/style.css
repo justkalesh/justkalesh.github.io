@@ -264,6 +264,15 @@ body {
   transform: translate(2px, 2px);
 }
 
+/* ── Custom Cursor ───────────────────────────── */
+/* main.js adds this class only while the custom cursor is showing */
+.has-custom-cursor,
+.has-custom-cursor *,
+.has-custom-cursor *::before,
+.has-custom-cursor *::after {
+  cursor: none !important;
+}
+
 /* ── Nav Pill Fade-in ────────────────────────── */
 @keyframes fadeIn {
   to { opacity: 1; }
