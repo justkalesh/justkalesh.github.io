@@ -4,7 +4,7 @@
 Personal portfolio website for Kalash (B.Tech CSE student & Full-Stack Developer). Built for college, showcasing projects and skills with a **Neo-Pop Claydesk** aesthetic — tactile, bold, and playful.
 
 ## Project Phase
-**Phase 2 — Neo-Pop Redesign** (current)
+**Phase 2 — Neo-Pop Redesign** (complete)
 - Home page and Projects page migrated from Stitch "Neo-Pop Claydesk" design
 - Design system fully tokenized in Tailwind v4 @theme
 - Mobile responsive with mobile menu overlay
@@ -22,7 +22,9 @@ Personal portfolio website for Kalash (B.Tech CSE student & Full-Stack Developer
 ## Architecture
 - **Multi-page** — Each HTML file is a Vite entry point (configured in `vite.config.js`)
 - **Design tokens** — All colors, spacing, typography defined in `src/style.css` via `@theme`
-- **No shared JS module** — Each page has its own JS entry importing the shared CSS
+- **Shared layout** — Header and footer live in `src/partials/` and are inserted by the `<!-- @include name -->` plugin in `vite.config.js`
+- **One JS entry** — Every page loads `src/main.js`; `router.js` swaps `<main>` between pages, and `page.js` sets up the new content (inline scripts in `<main>` do not run after a swap)
+- **Contact form** — `src/contact.js` posts to a Google Apps Script web app
 - **GitHub Pages compatible** — `base: './'` in Vite config for relative paths
 
 ## Design Origin
@@ -33,11 +35,10 @@ Design was generated using **Stitch** (Google's design-to-code tool). The Stitch
 
 The stitch output (CDN-based Tailwind) was migrated to a proper Vite + Tailwind v4 project.
 
-## Next Steps
-- [ ] Add About Me page
-- [ ] Add Resume page (inline content)
-- [ ] Add Certifications page
-- [ ] Add Contact page (with form)
-- [ ] Replace placeholder images with real project screenshots
-- [ ] Add real GitHub/LinkedIn/Dribbble links
-- [ ] Set up GitHub Pages deployment
+## Status
+All six pages are live (Home, About, Resume, Projects, Certification, More). Pushing to `main` deploys to GitHub Pages.
+
+## When Updating
+- New page: add it to `vite.config.js`, `src/partials/header.html`, `src/nav.js` and `public/sitemap.xml`
+- New certificate: add an image about 1800px wide to `public/`, a card in `certification.html`, and a line in `public/Kalash_Resume.docx`
+- Keep certificate file names stable, because the resume links to them

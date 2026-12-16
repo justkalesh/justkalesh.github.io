@@ -114,6 +114,6 @@ All interactive elements have a **3px** `border-on-surface` (soft charcoal).
 | **Sticker Chips** | Small pills, 2px border, random rotation (-2°/3°/-1°), 2px tiny hard shadow |
 | **Clay Cards** | `rounded-3xl`, 3px border, 12px colored hard shadow, bouncy scale on hover |
 | **Bento Grid** | 2-col grid inside a tilted container, mixed card sizes with individual rotations |
-| **Cat Cursor** | 🐈 emoji that follows mouse with easing (desktop only) |
+| **Cursor Companion** | Small hand that follows beside the normal mouse cursor (mouse users only, off with reduced motion) |
 | **Dot-Grid BG** | Fixed radial-gradient pattern (24px grid, 2px dots, 40% opacity feel) |
 | **Footer** | Flat border-top (3px), brand + copyright + social links, no rounded top |

@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://justkalesh.github.io/justkalesh/">Website</a> •
+  <a href="https://justkalesh.github.io/">Website</a> •
   <a href="https://www.linkedin.com/in/justkalesh/">LinkedIn</a> •
   <a href="https://x.com/yours_kalash">X (Twitter)</a> •
   <a href="https://leetcode.com/u/justkalesh/">LeetCode</a> •
@@ -54,8 +54,8 @@
 
 ### 🎨 About this Repository
 
-This repository (`justkalesh/justkalesh`) serves double-duty as my **GitHub Profile** and the source code for my **Portfolio Website**.
+This repository (`justkalesh/justkalesh.github.io`) is the source code for my **Portfolio Website**.
 
 The portfolio is built with **Vite, Vanilla JS, and TailwindCSS v4** using a custom "Neo-Pop Claydesk" design system.
 
-- 🔗 **View the live site:** [justkalesh.github.io/justkalesh](https://justkalesh.github.io/justkalesh/)
+- 🔗 **View the live site:** [justkalesh.github.io](https://justkalesh.github.io/)

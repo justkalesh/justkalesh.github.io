@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
+import { readFileSync } from 'fs';
 import { resolve } from 'path';
+
+const partialsDir = resolve(import.meta.dirname, 'src/partials');
 
 // Plugin: rewrites clean URLs (/about → /about.html) in dev server
 function cleanUrlsPlugin() {
@@ -19,9 +22,29 @@ function cleanUrlsPlugin() {
   };
 }
 
+// Plugin: replaces <!-- @include name --> with src/partials/name.html,
+// so the header and footer live in one place
+function partialsPlugin() {
+  return {
+    name: 'html-partials',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) =>
+        html.replace(/<!-- @include ([\w-]+) -->/g, (_, name) =>
+          readFileSync(resolve(partialsDir, `${name}.html`), 'utf-8').trim()
+        ),
+    },
+    configureServer(server) {
+      server.watcher.on('change', (file) => {
+        if (resolve(file).startsWith(partialsDir)) server.ws.send({ type: 'full-reload' });
+      });
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [tailwindcss(), cleanUrlsPlugin()],
+  plugins: [partialsPlugin(), tailwindcss(), cleanUrlsPlugin()],
   build: {
     rollupOptions: {
       input: {

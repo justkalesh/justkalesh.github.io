@@ -1,25 +1,18 @@
 /**
- * main.js — Home page JavaScript
- * Handles: Cat cursor follower, Mobile menu toggle
+ * main.js — Entry point for every page
+ * Handles: Nav pill, mobile menu, cursor companion, scroll-to-top button
  */
 
 import './style.css';
 import { navigate } from './router.js';
 import { initNavPill } from './nav.js';
+import { initPage, prefersReducedMotion } from './page.js';
 
 // ── Sliding Nav Pill ───────────────────────────────
 initNavPill();
 
-export function initStickers() {
-  const stickers = document.querySelectorAll('.sticker-card, .pill-badge, .pill-sticker');
-  stickers.forEach(sticker => {
-      if(!sticker.className.includes('rotate-')) {
-           const randomRot = (Math.random() * 4 - 2).toFixed(1);
-           sticker.style.transform = `rotate(${randomRot}deg)`;
-      }
-  });
-}
-initStickers();
+// ── Content inside <main> ─────────────────────────
+initPage();
 
 // ── Mobile Menu Toggle ──────────────────────────
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -59,10 +52,15 @@ if (mobileMenu) {
   });
 }
 
-// ── Custom Cursor (Desktop only) ──────────
+// ── Cursor Companion (mouse users only) ──────────
+// A small hand that follows beside the normal mouse cursor
 const cursor = document.getElementById('custom-cursor');
 
-if (cursor) {
+const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+if (cursor && (!hasMouse || prefersReducedMotion())) {
+  cursor.remove();
+} else if (cursor) {
   let mouseX = -100;
   let mouseY = -100;
   let prevMouseX = mouseX;
@@ -105,8 +103,8 @@ if (cursor) {
     diff = ((diff + 180) % 360 + 360) % 360 - 180;
     currentAngle += diff * 0.15; // smooth rotation
 
-    // Instant position tracking for zero lag, pivoting perfectly around the finger tip
-    cursor.style.transform = `translate(${mouseX - 17.33}px, ${mouseY - 2.66}px) rotate(${currentAngle}deg)`;
+    // Sit below-right of the real cursor, spinning around its own centre
+    cursor.style.transform = `translate(${mouseX + 16}px, ${mouseY + 18}px) rotate(${currentAngle}deg)`;
 
     prevMouseX = mouseX;
     prevMouseY = mouseY;
@@ -131,6 +129,6 @@ if (scrollToTopBtn) {
   });
 
   scrollToTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
   });
 }

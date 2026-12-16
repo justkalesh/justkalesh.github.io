@@ -233,15 +233,6 @@ body {
 .sticker-rotate-2 { transform: rotate(3deg); }
 .sticker-rotate-3 { transform: rotate(-1deg); }
 
-/* ── Cat Cursor Follower ─────────────────────── */
-.cat-cursor {
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
-  font-size: 24px;
-  transition: transform 0.1s linear;
-}
-
 /* ── Mobile Menu Overlay ─────────────────────── */
 .mobile-menu {
   transform: translateX(100%);
@@ -273,13 +264,20 @@ body {
   transform: translate(2px, 2px);
 }
 
-/* ── Custom Cursor Support ───────────────────── */
-@media (min-width: 768px) {
-  html, body,
-  *, *::before, *::after,
-  a, button, input, select, textarea, label,
-  [role="button"], [class*="cursor-pointer"] {
-    cursor: none !important;
-  }
+/* ── Nav Pill Fade-in ────────────────────────── */
+@keyframes fadeIn {
+  to { opacity: 1; }
 }
 
+/* ── Reduced Motion ──────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
