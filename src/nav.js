@@ -71,8 +71,9 @@ export function syncNavWithUrl(pathname) {
 
   const currentActive = document.querySelector('.nav-item.active') || navItemsList[0];
   if (movePillCallback && updateStylesCallback) {
-    movePillCallback(currentActive);
+    // Styles first: the active item is bolder, so its width changes
     updateStylesCallback(currentActive);
+    movePillCallback(currentActive);
   }
 }
 
@@ -134,8 +135,8 @@ export function initNavPill() {
       navItems.forEach(n => n.classList.remove('active-clicked'));
       item.classList.add('active-clicked');
       
-      movePillCallback(item);
       updateStylesCallback(item);
+      movePillCallback(item);
 
       if (href && href !== '#' && !href.startsWith('javascript:')) {
         e.preventDefault(); 

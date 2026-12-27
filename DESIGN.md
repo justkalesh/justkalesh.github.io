@@ -46,8 +46,10 @@ The design transforms the digital interface into a tactile, interactive designer
 | `headline-lg` | 40px | 800 (ExtraBold) | 1.2 |
 | `headline-lg-mobile` | 32px | 800 | 1.2 |
 | `headline-md` | 28px | 800 | 1.3 |
+| `headline-sm` | 24px | 800 | 1.3 |
 | `body-lg` | 18px | 600 (SemiBold) | 1.6 |
 | `body-md` | 16px | 500 (Medium) | 1.6 |
+| `body-sm` | 14px | 500 | 1.6 |
 | `label-lg` | 14px | 800 | 1.2 |
 | `label-sm` | 12px | 700 | 1.2 |
 
@@ -98,6 +100,7 @@ box-shadow: 4px 4px 0px 0px [color]; /* shadow shrinks */
 | Nav bar | `rounded-full` (pill) |
 | Cards & containers | `rounded-3xl` (1.5rem) |
 | Inner images | `rounded-2xl` |
+| Certificate frames, icon tiles, mobile inputs | `rounded-xl` |
 | Buttons & chips | `rounded-full` (pill) |
 | Bento grid items | `rounded-2xl` |
 
