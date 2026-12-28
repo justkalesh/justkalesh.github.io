@@ -49,6 +49,7 @@
 - **Building It Live:** Freelance projects focused on performant, top-tier user experiences.
 - **Medfield:** Built with React, Supabase, Gemini API, Vite.
 - **Food-Hunt:** Built with React 19, TypeScript, Vite, Supabase, Firebase Cloud Messaging.
+- **SpendSure:** Built with React 19, TypeScript, Hono, Cloudflare Workers, Supabase, Razorpay.
 
 ---
 
